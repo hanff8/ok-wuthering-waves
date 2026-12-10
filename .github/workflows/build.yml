@@ -200,6 +200,19 @@ jobs:
         id: build_executable
         uses: ok-oldking/pyappify-action@master
 
+      # Publish checks its download against these: an artifact download once stopped partway
+      # without an error, and v3.8.23 was published with 2 of 7 files and a truncated setup.
+      - name: Hash release assets
+        id: asset_hashes
+        if: env.BUILD_EXE == 'true'
+        shell: pwsh
+        run: |
+          $hashes = Get-ChildItem pyappify_dist -File | Sort-Object Name | ForEach-Object {
+            "$($_.Name)=$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant())"
+          }
+          $hashes | Write-Host
+          "hashes=$($hashes -join ' ')" >> $env:GITHUB_OUTPUT
+
       - name: Stage release assets
         uses: actions/upload-artifact@v4
         if: env.BUILD_EXE == 'true'
