@@ -2,6 +2,61 @@
 
 Release history starts at v3.0.0.
 
+## v4.0.1 (2026-12-23)
+- When paired with just a healer, Aemeath now stays on the field and attacks whether or not she triggers her Intro Skill.
+- Fixed a crash that could occur when restarting Windows Graphics Capture (WGC).
+
+## v4.0.0 (2026-12-23)
+- Daily Task now dismisses the free Battle Pass reward popup with Confirm and checks that the Battle Pass page has returned before continuing. The paid track stays locked.
+
+## v3.8.39 (2026-12-22)
+- Auto Combat now recognizes Anna and uses her Fusion support rotation.
+- Login waits through long game updates and reconnects to the restarted client without opening a second copy.
+- Daily Task now checks for check-in gifts and collects mail attachments at the start of each run. You can turn off Claim Version Rewards, which is enabled by default.
+- Removed the expired version 3.8 GalGame and Rahai Blocks tasks.
+
+## v3.8.38 (2026-12-22)
+- When farming Nameless Explorer Echoes in the F2 challenge, the task now verifies Rechallenge and waits for the boss before moving. It stops if the arena stays empty.
+- In the cloud browser, the pointer is hidden over the game and centering the camera no longer moves it. You can turn either option off in Cloud Game settings.
+- Added a local configuration transfer module with backups. Transferring browser login data requires separate permission on export and import. There is no in-app button yet.
+
+## v3.8.37 (2026-12-21)
+- The cloud browser now adjusts its window once to fit the game around the toolbar and borders, then respects manual resizing.
+- Daily tasks in the browser now check the Battle Pass title and level so the XP bar no longer causes rewards to be skipped.
+- When farming Resonator materials in Simplified Chinese, OK-WW rechecks stock on the cultivation page if reward details are unreadable. It stops if the increase cannot be verified.
+
+## v3.8.36 (2026-12-20)
+- When changing Echo main stats in the Simplified Chinese game, OK-WW now distinguishes CRIT Rate from CRIT DMG and stops if it cannot verify the selection.
+- In browser mode, daily tasks open the Battle Pass from the Terminal and skip rewards if the page cannot be verified.
+
+## v3.8.35 (2026-12-19)
+- Cloud startup checks the browser page size even when the desktop window is smaller. On PC, OK-WW checks for an existing game process or window before launching again.
+- Cultivation farming follows the selected material row, checks weekly attempts and stops if the map opens instead of the challenge.
+- Echo enhancement now supports a second optional substat group. Either group can qualify on its own. Existing settings stay in effect.
+- Daily tasks now report skipped Battle Pass rewards when the page cannot be detected.
+- 4C Echo farming waits through brief reconnects and checks the dungeon and Rechallenge prompt before retrying.
+
+## v3.8.34 (2026-12-18)
+- After revival, OK-WW waits for the open world before looking for a healing waypoint. If the map does not appear, it retries from the Guidebook once.
+- Nightmare Nest now limits repeated fights after pickup, return teleports and visits with zero progress. Stalled nests are skipped for the rest of the run.
+- If the selected PC window disappears and no device is connected, OK-WW keeps PC selected. To hide the browser, turn off “Enable Cloud Game” in Cloud Game settings and restart OK-WW.
+- When the game uses Traditional Chinese, automatic login now recognizes the “點擊連線” prompt even when OCR converts it to “点击联线”.
+
+## v3.8.33 (2026-12-18)
+- After revival, OK-WW waits for the open world before looking for a healing waypoint. If the map does not appear, it retries from the Guidebook once.
+- Nightmare Nest now limits repeated fights after pickup, return teleports and visits with zero progress. Stalled nests are skipped for the rest of the run.
+- If the selected PC window disappears and no device is connected, OK-WW keeps PC selected. To hide the browser, turn off “Enable Cloud Game” in Cloud Game settings and restart OK-WW.
+- When the game uses Traditional Chinese, automatic login now recognizes the “點擊連線” prompt even when OCR converts it to “点击联线”.
+
+## v3.8.32 (2026-12-18)
+- When the game uses Traditional Chinese, automatic login now recognizes the “點擊連線” prompt even when OCR converts it to “点击联线”.
+
+## v3.8.31 (2026-12-16)
+- Added offline installers ending in `-http-update.exe`. They update from ZIP packages without Git or pip. The original installers remain available.
+- Portable packages now include `ok-ww.exe` alongside `ok-ww.cmd`. Users upgrading a CMD-only copy can run the CMD once to add the EXE.
+- Cloud browser play now supports 1080p, 900p and 720p. Optional compatibility mode limits repeated Esc presses while recovering from menus.
+- Account switching now checks for the Connect prompt before clicking and dismisses monthly card and reward popups that can block logout.
+
 ## v3.8.30 (2026-12-13)
 - Updated ok-script to 3.0.27b2. In a Windows child session the game is no longer pulled to the front every half second; it comes forward only when a task clicks or presses a key, so you can use OK-WW's own window while it waits for triggers or watches the screen.
 
