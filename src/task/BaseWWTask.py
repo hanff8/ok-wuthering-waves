@@ -7,7 +7,7 @@ from typing import List
 import numpy as np
 
 from ok import BaseTask, Logger, find_boxes_by_name, og, find_color_rectangles, mask_white, Box
-from ok import CannotFindException
+from ok import CannotFindException, WaitFailedException
 from ok.core.events import communicate
 import cv2
 
@@ -588,12 +588,30 @@ class BaseWWTask(BaseTask):
         return False
 
     def handle_claim_button(self):
-        while self.wait_until(self.has_claim, raise_if_not_found=False, time_out=1.5):
-            self.sleep(0.5)
+        if not self.wait_until(self.has_claim, raise_if_not_found=False, time_out=1.5):
+            return False
+        self.sleep(0.5)
+        closed = False
+        for attempt in range(2):
+            if attempt:
+                self.sleep(0.3)
+                self.next_frame()
+                if not self.has_claim():
+                    closed = True
+                    break
             self.send_key('esc')
             self.sleep(0.5)
-            logger.info(f"handle_claim_button found a claim reward")
-            return True
+            self.next_frame()
+            if not self.has_claim():
+                closed = True
+                break
+            logger.info(f'handle_claim_button: claim dialog still visible after ESC ({attempt + 1}/2)')
+        if closed:
+            logger.info('handle_claim_button closed a claim reward dialog')
+        else:
+            logger.warning('handle_claim_button: claim dialog still visible after two ESC presses')
+        # True means a claim dialog was encountered; pick_echo uses False to classify the pickup.
+        return True
 
     def has_claim_stamina(self):
         return not self.in_team()[0] and self.find_one('claim_stamina_sign')
@@ -676,7 +694,7 @@ class BaseWWTask(BaseTask):
         self.log_info(self.tr('start walk_to_treasure'))
         if not self.walk_to_box(self.find_treasure_icon, end_condition=self.find_f_with_claim_text):
             if not self.walk_to_box(self.find_treasure_icon, end_condition=self.find_f_with_text):
-                raise Exception(self.tr('can not walk to treasure!'))
+                raise WaitFailedException(self.tr('can not walk to treasure!'))
         if send_f:
             self.walk_until_f(time_out=2, backward_time=0, raise_if_not_found=raise_if_not_found)
         self.sleep(1)
@@ -1088,13 +1106,19 @@ class BaseWWTask(BaseTask):
 
         return current_direction, current_adjust, False
 
+    @property
+    def mac_foreground(self):
+        manager = getattr(getattr(self, 'executor', None), 'device_manager', None)
+        return getattr(manager, 'macos_capture_area', None) == 'fullscreen'
+
     def in_team(self):
+        options = {'horizontal_variance': 0.005} if getattr(self, 'mac_foreground', False) else {}
         c1 = self.find_one('char_1_text',
-                           threshold=0.8)
+                           threshold=0.8, **options)
         c2 = self.find_one('char_2_text',
-                           threshold=0.8)
+                           threshold=0.8, **options)
         c3 = self.find_one('char_3_text',
-                           threshold=0.8)
+                           threshold=0.8, **options)
         arr = [c1, c2, c3]
         # logger.debug(f'in_team check {arr}')
         current = -1
@@ -1141,6 +1165,8 @@ class BaseWWTask(BaseTask):
 
     @property
     def game_lang(self):
+        if getattr(self, 'mac_foreground', False):
+            return getattr(self.executor, 'verified_game_language', 'unknown_lang')
         if '鸣潮' in self.hwnd_title or self.is_browser():
             return 'zh_CN'
         elif 'Wuthering' in self.hwnd_title:

@@ -222,6 +222,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  package_mac:
+    name: 3 · Package for Mac
+    needs: synchronize
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build_macos.yml
+
+  # The only job that writes the release, so Windows and Mac files never race. It waits for the
+  # Mac packages and publishes the Windows files alone when there are none.
   publish:
     name: 4 · Publish release
     needs: [ synchronize, package ]
